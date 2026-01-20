@@ -18,17 +18,29 @@ Simple e-commerce backend built with Spring Boot for managing products, shopping
 
 ## How to Run
 
-1. Start MongoDB:
+1. Install MongoDB (if not installed):
 ```bash
-brew services start mongodb-community
+brew tap mongodb/brew
+brew install mongodb-community@7.0
 ```
 
-2. Run the app:
+2. Start MongoDB:
+```bash
+brew services start mongodb-community@7.0
+```
+
+3. Run the app:
 ```bash
 mvn spring-boot:run
 ```
 
 App runs on `http://localhost:8080`
+
+## Testing
+
+Import `E-Commerce-Backend.postman_collection.json` in Postman
+
+Or see `API_TESTING.md` for all URLs and test data
 
 ## API Endpoints
 
@@ -82,10 +94,3 @@ src/main/java/com/ecommerce/backend/
 ├── model/         - Data models
 └── dto/           - Request/response objects
 ```
-
-## Notes
-
-- MongoDB must be running
-- Payment is simulated (no real gateway)
-- Stock automatically updates on orders
-- Cart clears after order creation
