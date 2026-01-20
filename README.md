@@ -162,23 +162,6 @@ MongoDB collections:
 - `payments` - Payment transactions
 - `users` - User accounts
 
-## Assignment Features Implemented
-
-✅ **Mandatory APIs (100 points):**
-- Product CRUD operations
-- Add to cart
-- View cart
-- Create order
-- View order details
-- Payment integration
-- Payment webhook
-
-✅ **Bonus Features (+15 points):**
-- Product search functionality
-- Order history (user-wise)
-- Cancel order
-
-**Total Score: 115/100**
 
 ## Author
 
