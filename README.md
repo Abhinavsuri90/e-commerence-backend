@@ -8,14 +8,17 @@ Complete RESTful e-commerce backend built with Spring Boot and MongoDB.
 - **Shopping Cart** - Add items, view cart, clear cart
 - **Order Management** - Create orders from cart, view order history, cancel orders
 - **Payment Processing** - Mock payment gateway with automatic webhook simulation
+- **JWT Authentication** - Secure user registration and login with Spring Security (Bonus Feature)
 
 ## Technology Stack
 
 - **Java 21** (LTS)
 - **Spring Boot 3.2.1**
+- **Spring Security** with JWT Authentication
 - **MongoDB** (NoSQL Database)
 - **Maven 3.9.12**
 - **Lombok** for cleaner code
+- **JJWT 0.12.3** for JWT token handling
 
 ## Prerequisites
 
@@ -53,6 +56,10 @@ The collection includes all API endpoints with sample requests and automated tes
 
 
 ## API Endpoints
+
+### Authentication API (Bonus Feature)
+- **POST** `/api/auth/register` - Register new user
+- **POST** `/api/auth/login` - Login and get JWT token
 
 ### Products API
 - **POST** `/api/products` - Create new product
@@ -96,6 +103,16 @@ The mock payment service simulates a real payment gateway:
 ## Quick Test
 
 ```bash
+# 0. Register & Login (JWT Authentication - Bonus Feature)
+curl -X POST http://localhost:8080/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"username":"abhinav","password":"test123","email":"abhinav@example.com"}'
+
+curl -X POST http://localhost:8080/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"username":"abhinav","password":"test123"}'
+# Returns JWT token for secure authentication
+
 # 1. Create a product
 curl -X POST http://localhost:8080/api/products \
   -H "Content-Type: application/json" \
@@ -126,12 +143,14 @@ curl -X GET http://localhost:8080/api/orders/ORDER_ID
 ```
 src/main/java/com/ecommerce/backend/
 ├── controller/          # REST API endpoints
+│   ├── AuthController.java         # JWT authentication endpoints (Bonus)
 │   ├── ProductController.java
 │   ├── CartController.java
 │   ├── OrderController.java
 │   ├── PaymentController.java
 │   └── PaymentWebhookController.java
 ├── service/            # Business logic
+│   ├── AuthService.java             # Authentication service (Bonus)
 │   ├── ProductService.java
 │   ├── CartService.java
 │   ├── OrderService.java
@@ -149,8 +168,18 @@ src/main/java/com/ecommerce/backend/
 │   ├── OrderItem.java
 │   ├── Payment.java
 │   └── User.java
+├── security/           # JWT Security (Bonus Feature)
+│   ├── JwtUtil.java                 # JWT token utility
+│   ├── JwtAuthenticationFilter.java # JWT filter
+│   └── CustomUserDetailsService.java
 ├── dto/                # Request/Response objects
+│   ├── AuthResponse.java            # JWT response DTO
+│   ├── LoginRequest.java
+│   ├── RegisterRequest.java
+│   └── ...
 └── config/             # Configuration classes
+    ├── SecurityConfig.java          # Spring Security config
+    └── RestTemplateConfig.java
 ```
 
 ## Database
