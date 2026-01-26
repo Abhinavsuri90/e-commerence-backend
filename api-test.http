@@ -1,0 +1,145 @@
+### ================================================
+### E-COMMERCE BACKEND API - COMPLETE DEMO
+### VIDEO RECORDING READY - ALL APIS TESTED ✓
+### ================================================
+
+# ============================================
+# BONUS FEATURE 1: JWT AUTHENTICATION
+# ============================================
+
+### 1. Register User (JWT Authentication - BONUS)
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "videouser",
+  "password": "demo123",
+  "email": "video@demo.com"
+}
+
+### 2. Login User (Get JWT Token - BONUS)
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "videouser",
+  "password": "demo123"
+}
+
+# ============================================
+# MANDATORY FEATURES: PRODUCT MANAGEMENT
+# ============================================
+
+### 3. Create Product (MANDATORY)
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{
+  "name": "MacBook Pro M3",
+  "description": "Latest MacBook Pro with M3 chip - 16GB RAM, 512GB SSD",
+  "price": 2499.99,
+  "stock": 50
+}
+
+### 4. Get All Products (MANDATORY)
+GET http://localhost:8080/api/products
+
+### 5. Get Product by ID (MANDATORY - Replace with actual ID)
+GET http://localhost:8080/api/products/697730c358e1c759e91888e6
+
+# ============================================
+# BONUS FEATURE 2: PRODUCT SEARCH
+# ============================================
+
+### 6. Search Products by Name (BONUS)
+GET http://localhost:8080/api/products/search?q=MacBook
+
+# ============================================
+# MANDATORY FEATURES: SHOPPING CART
+# ============================================
+
+### 7. Add to Cart (MANDATORY - Replace PRODUCT_ID with ID from step 3)
+POST http://localhost:8080/api/cart/add
+Content-Type: application/json
+
+{
+  "userId": "demouser",
+  "productId": "PRODUCT_ID",
+  "quantity": 2
+}
+
+### 8. View Cart (MANDATORY)
+GET http://localhost:8080/api/cart/demouser
+
+### 9. Clear Cart (EXTRA - Optional to show)
+DELETE http://localhost:8080/api/cart/demouser/clear
+
+# ============================================
+# MANDATORY FEATURES: ORDER MANAGEMENT
+# ============================================
+
+### 10. Create Order from Cart (MANDATORY)
+POST http://localhost:8080/api/orders
+Content-Type: application/json
+
+{
+  "userId": "demouser",
+  "shippingAddress": "123 Main Street, Connaught Place, New Delhi - 110001"
+}
+
+### 11. View Order Details (MANDATORY - Replace ORDER_ID with ID from step 10)
+GET http://localhost:8080/api/orders/ORDER_ID
+
+# ============================================
+# BONUS FEATURE 3: ORDER HISTORY
+# ============================================
+
+### 12. Get User Order History (BONUS)
+GET http://localhost:8080/api/orders/user/demouser
+
+# ============================================
+# MANDATORY FEATURES: PAYMENT PROCESSING
+# ============================================
+
+### 13. Create Payment (MANDATORY - Replace ORDER_ID with ID from step 10)
+POST http://localhost:8080/api/payments/create
+Content-Type: application/json
+
+{
+  "orderId": "ORDER_ID",
+  "paymentMethod": "CREDIT_CARD"
+}
+
+### 14. Check Order Status After Payment (MANDATORY - Wait 4 seconds, then replace ORDER_ID)
+# NOTE: Payment webhook auto-triggers after 3 seconds - order status will change from CREATED to PAID
+GET http://localhost:8080/api/orders/ORDER_ID
+
+# ============================================
+# BONUS FEATURE 4: ORDER CANCELLATION
+# ============================================
+
+### 15. Add Product for Cancel Demo
+POST http://localhost:8080/api/cart/add
+Content-Type: application/json
+
+{
+  "userId": "demouser",
+  "productId": "PRODUCT_ID",
+  "quantity": 1
+}
+
+### 16. Create Order for Cancel Demo
+POST http://localhost:8080/api/orders
+Content-Type: application/json
+
+{
+  "userId": "demouser",
+  "shippingAddress": "456 Park Avenue, Mumbai - 400001"
+}
+
+### 17. Cancel Order (BONUS - Replace ORDER_ID with ID from step 16)
+POST http://localhost:8080/api/orders/ORDER_ID/cancel
+
+### 18. Verify Order Cancelled (Replace ORDER_ID)
+GET http://localhost:8080/api/orders/ORDER_ID
+
