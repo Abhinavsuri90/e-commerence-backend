@@ -194,7 +194,7 @@ MongoDB collections:
 
 ## Author
 
-Built by Abhinav Suri for Advanced Java Programming Assignment
+Built by Abhinav Suri 
 
 ## License
 
